@@ -286,6 +286,8 @@ def run_detector(
     svm_gamma: str = "scale",
     # Variant params
     variant_name: str = "V7_full_corrected",
+    # HST seed
+    hst_seed: int = 42,
 ) -> Dict[str, Any]:
     """
     Executa StreamingDetector e avalia resultados.
@@ -359,6 +361,8 @@ def run_detector(
         svm_gamma=svm_gamma,
         # Variantes ablation
         variant_name=variant_name,
+        # HST seed
+        hst_seed=hst_seed,
         publish_alerts=False,  # Não publica alerts em experimentos
         verbose=verbose,
         log_interval=100,
@@ -754,6 +758,12 @@ def main():
         default="V7_full_corrected",
         help="Variante ablation V0-V7 (default: V7_full_corrected)"
     )
+    parser.add_argument(
+        "--hst-seed",
+        type=int,
+        default=42,
+        help="Seed para HST (default: 42)"
+    )
 
     # Métricas Prequential
     parser.add_argument(
@@ -1004,6 +1014,8 @@ def main():
             svm_gamma=args.svm_gamma,
             # Variantes ablation
             variant_name=args.variant_name,
+            # HST seed
+            hst_seed=args.hst_seed,
         )
 
         # ETAPA 4: Coletar snapshots de clusters (simplificado)

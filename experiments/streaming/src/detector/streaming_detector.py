@@ -134,6 +134,7 @@ class StreamingDetectorConfig:
     hst_height: int = 15  # Altura maxima
     hst_window_size: int = 250  # Janela de referencia
     hst_threshold: float = 0.5  # Limiar anomalia (0-1)
+    hst_seed: int = 42  # Seed para reprodutibilidade do HST
 
     # LOF (river — genuinamente incremental)
     lof_n_neighbors: int = 20  # Numero de vizinhos
@@ -377,7 +378,7 @@ class StreamingDetector:
                 n_trees=self.config.hst_n_trees,
                 height=self.config.hst_height,
                 window_size=self.config.hst_window_size,
-                seed=42,
+                seed=self.config.hst_seed,
                 threshold=self.config.hst_threshold,
                 min_samples=self.config.micro_teda_min_samples,
             )
